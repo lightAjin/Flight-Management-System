@@ -31,4 +31,16 @@ public class PassengerServiceImpl implements PassengerService{
 				.orElseThrow(()-> new RuntimeException ("Passenger not found"));
 	}
 
+	@Override
+	public Passenger updatePassenger(Long id, Passenger updatedPassenger) {
+	    Passenger existingPassenger =
+	            passengerRepository.findById(id)
+	            .orElseThrow(() ->
+	                    new RuntimeException(
+	                            "Passenger Not Found"));
+		existingPassenger.setName(updatedPassenger.getName());
+		existingPassenger.setEmail(updatedPassenger.getEmail());
+		return passengerRepository.save(existingPassenger);
+	}
+
 }

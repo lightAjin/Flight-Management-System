@@ -11,4 +11,6 @@ public interface PassengerService {
 	public List<Passenger> getAllPassengers();
 	
 	public Passenger getPassengerById(Long id);
+	
+	public Passenger updatePassenger(Long id,Passenger passenger);
 }
